@@ -4,7 +4,7 @@
 
 ![A cartoon detective mom holds a magnifying glass in a messy living room surrounded by five mischievous children.](cover.png)
 
-Mom's House of Chaos is a funny household mystery game for children, parents, and anyone who enjoys solving mysteries.
+Mom's House of Chaos is a funny household mystery game for children, parents, and anyone who enjoys solving mysteries!  
 
 ## Play it
 
