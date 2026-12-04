@@ -8,8 +8,7 @@ Mom's House of Chaos is an interactive household mystery game for children, pare
 
 ## Play it
 
-[Play Mom's House of Chaos]((https://made2belong.github.io/moms-house-of-chaos/))
-
+[Play Mom's House of Chaos](YOUR-GITHUB-PAGES-URL)
 
 You need a phone or computer and one player.
 
