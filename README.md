@@ -4,7 +4,7 @@
 
 ![A cartoon detective mom holds a magnifying glass in a messy living room surrounded by five mischievous children.](cover.png)
 
-Mom's House of Chaos is a funny household mystery game for children, parents, and anyone who enjoys solving mysteries!  
+Mom's House of Chaos is an interactive household mystery game for children, parents, and anyone who enjoys solving mysteries.
 
 ## Play it
 
@@ -14,22 +14,42 @@ You need a phone or computer and one player.
 
 ## How to play
 
-1. Meet the five fictional children and learn about them.
-2. Read the household mystery.
-3. Tap objects to uncover clues.
-4. Use the evidence to identify the suspect.
-5. Earn 10 points for a correct first guess or 5 for a correct second guess.
-6. Solve all five mysteries and earn your detective title.
+1. Meet the five fictional children and learn about their appearances, interests, and personalities.
+2. Read the household mystery and find out what happened.
+3. Tap objects to uncover clues that become more revealing.
+4. Accuse a suspect when you think you have enough evidence.
+5. Earn more points by solving mysteries with fewer clues.
+6. Solve all five mysteries, earn your detective title, and play again with randomized culprits.
+
+### Scoring
+
+| Clues discovered | Correct first guess | Correct second guess |
+|---|---|---|
+| 1 clue | 10 points | 5 points |
+| 2 clues | 8 points | 4 points |
+| 3 clues | 6 points | 3 points |
+| 4 clues | 4 points | 2 points |
+| 5 clues | 2 points | 1 point |
+
+Third and later guesses earn zero points.
+
+The maximum score is 50 points.
+
+The culprits and matching evidence are randomized each game. The same child may be responsible for multiple mysteries.
 
 ## Play test log
 
 | Round | Who played | Where they got stuck | What I changed |
 |---|---|---|---|
-| 1 | | The first clue made the answer too obvious. | Planned: Start with subtle clues and gradually reveal stronger evidence. |
-| 1 | | Some clues directly named the guilty child. | Planned: Remove names from clues unless they serve as misleading evidence. |
-| 1 | | Children needed to know more about the suspects before investigating. | Planned: Introduce each character, including clothing, interests, and identifying features, before the mysteries begin. |
-| 1 | | The instructions lacked a visual introduction to the characters. | Planned: Add a colorful illustration of all five fictional children to the instruction page. |
-| 2 | | | |
+| 1 | | The first clue made the answer too obvious. | Changed the evidence to start with subtle clues and gradually become more revealing. |
+| 1 | | Some clues directly identified the guilty child by name. | Removed names from evidence that identifies the culprit. |
+| 1 | | Younger players needed to learn about the children before investigating. | Added character profiles with clothing, interests, and personalities before the game begins. |
+| 1 | | The instructions needed more visual support. | Added cartoon illustrations of all five children. |
+| 1 | | Players needed reminders about the suspects during investigations. | Added a character reference guide that can be opened without losing progress. |
+| 2 | | There was no reward for solving a mystery with fewer clues. | Designed a five-clue scoring system that decreases by two points with each additional clue. |
+| 2 | | Players could memorize the guilty children from previous games. | Designed randomized culprits with evidence that changes to match each culprit. |
+| 2 | | The game needed more replay value. | Designed a replay system that generates new culprit combinations and includes misleading evidence. |
+| 3 | | | |
 
 ## Made with
 
