@@ -1,0 +1,1284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7545a3">
+<title>Mom's House of Chaos</title>
+
+<style>
+:root {
+  --purple: #7545a3;
+  --dark-purple: #38234f;
+  --pink: #b83470;
+  --ink: #29243a;
+  --muted: #665b70;
+  --line: #e5d9ed;
+  --green: #176c48;
+  --red: #a52e43;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, Arial, sans-serif;
+  background: linear-gradient(160deg, #f2e4ff, #fff5e8);
+  color: var(--ink);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+main {
+  width: 100%;
+  max-width: 680px;
+  margin: auto;
+  padding: 16px 14px 36px;
+}
+
+header {
+  text-align: center;
+  padding: 12px 0 20px;
+}
+
+.logo {
+  font-size: 3rem;
+}
+
+h1 {
+  font-size: clamp(1.65rem, 6.5vw, 2.6rem);
+  line-height: 1.15;
+  margin: 8px 0;
+  color: var(--dark-purple);
+}
+
+h2 {
+  font-size: 1.45rem;
+  line-height: 1.25;
+  margin-top: 0;
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+p {
+  margin: 10px 0;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px;
+  margin: 14px 0;
+  box-shadow: 0 5px 20px #53396a12;
+}
+
+.scene {
+  font-size: clamp(2.6rem, 12vw, 4.5rem);
+  text-align: center;
+  background: #f5ebff;
+  border-radius: 16px;
+  padding: 22px 8px;
+  margin: 12px 0 18px;
+}
+
+button {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  margin: 10px 0;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--purple);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  touch-action: manipulation;
+  white-space: normal;
+}
+
+button.secondary {
+  background: #f2e9f9;
+  color: #40275a;
+  border: 1px solid #d9c5e8;
+}
+
+button.primary {
+  background: var(--purple);
+  text-align: center;
+}
+
+button.pink {
+  background: var(--pink);
+  text-align: center;
+}
+
+button:focus-visible {
+  outline: 3px solid #d58b13;
+  outline-offset: 3px;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.scorebar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--dark-purple);
+  color: white;
+  border-radius: 13px;
+  padding: 14px;
+  font-weight: 750;
+  font-size: 0.95rem;
+}
+
+.progress-track {
+  height: 8px;
+  margin-top: 10px;
+  background: #e3d4ee;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--purple);
+  border-radius: 20px;
+  transition: width 0.25s ease;
+}
+
+.clue {
+  background: #fff5da;
+  border-left: 5px solid #d99b28;
+  padding: 14px;
+  margin: 10px 0 16px;
+  border-radius: 8px;
+}
+
+.quote {
+  font-style: italic;
+  color: #5e3c70;
+  background: #f8f0fc;
+  padding: 14px;
+  border-radius: 12px;
+  margin: 16px 0;
+}
+
+.suspect {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  flex-shrink: 0;
+  width: 48px;
+  font-size: 2rem;
+  text-align: center;
+}
+
+.suspect-details {
+  min-width: 0;
+}
+
+.suspect-name {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.suspect-description {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 400;
+  margin-top: 3px;
+}
+
+.small {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.success {
+  color: var(--green);
+  font-weight: 800;
+}
+
+.warning {
+  color: var(--red);
+  font-weight: 800;
+}
+
+.center {
+  text-align: center;
+}
+
+.big-score {
+  font-size: 3rem;
+  font-weight: 850;
+  color: var(--green);
+  text-align: center;
+  margin: 12px 0;
+}
+
+.detective-title {
+  text-align: center;
+  color: var(--dark-purple);
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.report-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.report-points {
+  flex-shrink: 0;
+  font-weight: 800;
+  color: var(--green);
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.78rem;
+  padding: 18px 8px;
+}
+
+@media (max-width: 380px) {
+  .card {
+    padding: 15px;
+  }
+
+  main {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  button:active {
+    transform: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+<header>
+  <div class="logo" aria-hidden="true">🏠🕵️‍♀️</div>
+
+  <h1>MOM'S HOUSE OF CHAOS</h1>
+
+  <div class="subtitle">
+    Five mysteries. Five suspicious children.
+    Zero hot cups of coffee.
+  </div>
+</header>
+
+<div class="scorebar" aria-live="polite">
+  <span id="progress">Ready to play</span>
+  <span id="score">0 / 50 points</span>
+</div>
+
+<div class="progress-track" aria-hidden="true">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<div id="game"></div>
+
+<footer>
+  A fictional, family-friendly mystery game.
+  <br>
+  No accounts, tracking, or personal information.
+</footer>
+
+</main>
+
+<script>
+"use strict";
+
+/* All characters and situations are fictional. */
+
+const suspects = [
+  {
+    id: "max",
+    name: "Max",
+    emoji: "🧢",
+    description:
+      "Red baseball cap, blue T-shirt. Loves soccer."
+  },
+  {
+    id: "bella",
+    name: "Bella",
+    emoji: "🎀",
+    description:
+      "Pink dress, purple hair bow. Loves painting."
+  },
+  {
+    id: "oliver",
+    name: "Oliver",
+    emoji: "🦖",
+    description:
+      "Green hoodie with a yellow dinosaur patch. Loves experiments."
+  },
+  {
+    id: "zoe",
+    name: "Zoe",
+    emoji: "🛼",
+    description:
+      "Yellow shirt, rainbow socks. Loves skating."
+  },
+  {
+    id: "finn",
+    name: "Finn",
+    emoji: "🎮",
+    description:
+      "Orange sweatshirt, black glasses. Loves video games."
+  }
+];
+
+/* Each mystery has one predetermined culprit. */
+
+const mysteries = [
+  {
+    title: "The Great Bathroom Catastrophe",
+    emoji: "🚽🧻🦆",
+
+    crime:
+      "Someone stuffed an entire roll of toilet paper into the downstairs toilet. The bathroom is now an indoor lake, and a rubber duck is floating toward freedom.",
+
+    note:
+      "All five children claim they were nowhere near the bathroom.",
+
+    mom:
+      "I just wanted to use the bathroom without filing an insurance claim.",
+
+    culprit: "oliver",
+
+    defense:
+      "I wanted to see how much toilet paper the toilet could eat!",
+
+    reply:
+      "Congratulations. You're now the assistant plumber.",
+
+    proof:
+      "The bathroom camera shows only one child stuffing the toilet with paper. The child is wearing a green hoodie with a yellow dinosaur patch. Oliver is the only child wearing that hoodie.",
+
+    objects: [
+      {
+        name: "🧺 Laundry basket",
+        clue:
+          "A soaking-wet green hoodie with a yellow dinosaur patch is hidden underneath the towels."
+      },
+      {
+        name: "🪥 Bathroom sink",
+        clue:
+          "A green thread matching the dinosaur hoodie is caught on the faucet."
+      },
+      {
+        name: "🚽 The toilet",
+        clue:
+          "A cardboard toilet-paper tube is wedged inside. Someone conducted a very expensive plumbing experiment."
+      },
+      {
+        name: "📷 Toy camera",
+        clue:
+          "A toy camera accidentally recorded the disaster. It shows one child stuffing paper into the toilet, wearing a green hoodie with a yellow dinosaur patch."
+      }
+    ]
+  },
+
+  {
+    title: "The Emergency Chocolate Heist",
+    emoji: "🍫🍬🔍",
+
+    crime:
+      "Mom's emergency chocolate stash has vanished. Only empty wrappers remain, along with a note saying, 'The chocolate evaporated.'",
+
+    note:
+      "Apparently, science has advanced considerably.",
+
+    mom:
+      "My chocolate is not a shared household resource.",
+
+    culprit: "finn",
+
+    defense:
+      "I thought it was community chocolate!",
+
+    reply:
+      "Then why was it hidden behind the canned beans?",
+
+    proof:
+      "The kitchen recording shows a child wearing an orange sweatshirt and black glasses taking the chocolate. Both features match Finn.",
+
+    objects: [
+      {
+        name: "🍬 Chocolate wrapper",
+        clue:
+          "An orange sweatshirt fiber is stuck to a chocolate-covered wrapper."
+      },
+      {
+        name: "🪑 Kitchen stool",
+        clue:
+          "Chocolate smudges and another orange thread cover the stool used to reach the cabinet."
+      },
+      {
+        name: "🧽 Kitchen counter",
+        clue:
+          "A black glasses-cleaning cloth covered in chocolate sits beside the crumbs."
+      },
+      {
+        name: "📹 Kitchen recording",
+        clue:
+          "A recording made during the family's baking project shows a child in an orange sweatshirt and black glasses taking the entire chocolate stash."
+      }
+    ]
+  },
+
+  {
+    title: "The Great Wall Art Scandal",
+    emoji: "🎨🖍️🦕",
+
+    crime:
+      "Someone drew a gigantic purple dinosaur on Mom's freshly painted living room wall. Underneath it, the artist wrote 'NOT ME.'",
+
+    note:
+      "All five children have suddenly forgotten what crayons are.",
+
+    mom:
+      "I painted that wall LAST WEEKEND.",
+
+    culprit: "bella",
+
+    defense:
+      "I was just making the house prettier!",
+
+    reply:
+      "Wonderful. Next time, make the electric bill prettier.",
+
+    proof:
+      "The art-project recording shows a child in a pink dress and purple hair bow drawing the dinosaur directly on the wall. That matches Bella.",
+
+    objects: [
+      {
+        name: "🖍️ The wall",
+        clue:
+          "The purple dinosaur has a tiny bow drawn beside its signature."
+      },
+      {
+        name: "🛋️ Couch cushions",
+        clue:
+          "A purple crayon and a purple ribbon are wedged between the cushions. Also discovered: three ancient Cheerios."
+      },
+      {
+        name: "🎨 Art table",
+        clue:
+          "An identical dinosaur sketch is signed 'Bella's Masterpiece.'"
+      },
+      {
+        name: "📱 Art-project recording",
+        clue:
+          "A recording of the art project shows a child in a pink dress and purple hair bow drawing the dinosaur directly on the wall."
+      }
+    ]
+  },
+
+  {
+    title: "The Laundry Slime Apocalypse",
+    emoji: "🫧🧺🟢",
+
+    crime:
+      "Someone put an entire container of neon-green slime into the washing machine. Mom's favorite white towels now resemble radioactive seaweed.",
+
+    note:
+      "The washing machine has requested early retirement.",
+
+    mom:
+      "Whoever did this is folding towels until they're 35.",
+
+    culprit: "max",
+
+    defense:
+      "I thought the washing machine would clean the slime!",
+
+    reply:
+      "Wonderful. Next week, we'll put your homework in the dishwasher.",
+
+    proof:
+      "The recording shows a child wearing a red baseball cap and blue T-shirt pouring slime into the machine. Both items belong to Max.",
+
+    objects: [
+      {
+        name: "🫧 Washing machine",
+        clue:
+          "A slime-container lid with a soccer-ball sticker is trapped inside the drum."
+      },
+      {
+        name: "🧺 Laundry basket",
+        clue:
+          "A blue T-shirt with neon-green slime on its sleeves is buried beneath the towels."
+      },
+      {
+        name: "🧴 Detergent shelf",
+        clue:
+          "An empty container reads 'MAX'S MEGA SLIME — DO NOT TOUCH.'"
+      },
+      {
+        name: "👟 Laundry room floor",
+        clue:
+          "A slime-covered red baseball cap lies beside a toy camera. Its recording shows the child in that cap and a blue T-shirt pouring slime into the washing machine."
+      }
+    ]
+  },
+
+  {
+    title: "The Great Couch Cushion Massacre",
+    emoji: "🛋️✂️☁️",
+
+    crime:
+      "Someone cut open Mom's favorite couch cushion. White stuffing covers the living room like a miniature snowstorm.",
+
+    note:
+      "A sign reads 'IT WAS THE DOG.' The family does not have a dog.",
+
+    mom:
+      "I just wanted somewhere to sit with my cold coffee.",
+
+    culprit: "zoe",
+
+    defense:
+      "I just wanted to make fluffy clouds!",
+
+    reply:
+      "Wonderful, sweetheart. Next time, use the clouds OUTSIDE.",
+
+    proof:
+      "The craft-project recording shows a child in a yellow shirt and rainbow socks cutting the cushion open. That matches Zoe.",
+
+    objects: [
+      {
+        name: "🛋️ Destroyed cushion",
+        clue:
+          "The cushion seam was cut with scissors. A rainbow-colored sock fiber is caught in the opening."
+      },
+      {
+        name: "✂️ Craft scissors",
+        clue:
+          "White stuffing covers the scissors. A matching rainbow sock fiber is stuck to the handle."
+      },
+      {
+        name: "🧦 Living room rug",
+        clue:
+          "A rainbow sock lies beside a trail of stuffing leading toward the craft table."
+      },
+      {
+        name: "🎨 Craft table",
+        clue:
+          "A cloud made from couch stuffing sits beside a drawing labeled 'Zoe's Cloud Project.' A recording of the project shows a child in a yellow shirt and rainbow socks cutting open the cushion."
+      }
+    ]
+  }
+];
+
+/* Game state exists only in browser memory.
+   Nothing is saved or transmitted. */
+
+let order = [];
+let current = 0;
+let score = 0;
+let attempts = 0;
+let examined = [];
+let eliminated = [];
+let solved = [];
+let phase = "welcome";
+
+const game = document.getElementById("game");
+const progress = document.getElementById("progress");
+const scoreDisplay = document.getElementById("score");
+const progressFill = document.getElementById("progressFill");
+
+function shuffle(items) {
+  const copy = [...items];
+
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+
+  return copy;
+}
+
+function element(tag, text, className = "") {
+  const node = document.createElement(tag);
+
+  node.textContent = text;
+
+  if (className) {
+    node.className = className;
+  }
+
+  return node;
+}
+
+function button(label, action, style = "primary") {
+  const node = document.createElement("button");
+
+  node.type = "button";
+  node.className = style;
+  node.textContent = label;
+  node.addEventListener("click", action);
+
+  return node;
+}
+
+function card() {
+  const node = document.createElement("section");
+  node.className = "card";
+  return node;
+}
+
+function scrollToGame() {
+  game.scrollIntoView({
+    behavior: "auto",
+    block: "start"
+  });
+}
+
+function updateScore() {
+  scoreDisplay.textContent = score + " / 50 points";
+
+  if (phase === "welcome") {
+    progress.textContent = "Ready to play";
+  } else if (phase === "end") {
+    progress.textContent = "All five cases closed";
+  } else {
+    progress.textContent =
+      "Mystery " + (current + 1) + " of 5";
+  }
+
+  progressFill.style.width =
+    (solved.length / mysteries.length * 100) + "%";
+}
+
+function clearScreen() {
+  game.replaceChildren();
+  updateScore();
+}
+
+function showScreen(content, moveToTop = true) {
+  game.append(content);
+
+  if (moveToTop) {
+    scrollToGame();
+
+    const heading = content.querySelector("h2");
+
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      heading.focus({ preventScroll: true });
+    }
+  }
+}
+
+function renderWelcome() {
+  phase = "welcome";
+  score = 0;
+  solved = [];
+
+  clearScreen();
+
+  const content = card();
+
+  content.append(
+    element("h2", "Welcome, Detective Mom!"),
+
+    element("div", "☕🚨🏠", "scene"),
+
+    element(
+      "p",
+      "Someone has committed crimes against your household. Naturally, nobody saw anything."
+    ),
+
+    element(
+      "p",
+      "Investigate objects, collect clues, and accuse one of five fictional children."
+    ),
+
+    element("h3", "How to score"),
+
+    element("p", "First correct accusation: 10 points."),
+
+    element("p", "Second correct accusation: 5 points."),
+
+    element("p", "Later attempts: 0 points."),
+
+    element(
+      "p",
+      "Five quick mysteries. Maximum score: 50."
+    ),
+
+    element(
+      "p",
+      "Your sanity? Already missing.",
+      "quote"
+    ),
+
+    button("🎮 Start Investigating", startGame)
+  );
+
+  showScreen(content, false);
+}
+
+function startGame() {
+  order = shuffle(mysteries);
+  current = 0;
+  score = 0;
+  solved = [];
+
+  beginMystery();
+}
+
+function beginMystery() {
+  attempts = 0;
+  examined = [];
+  eliminated = [];
+  phase = "investigate";
+
+  renderMystery();
+}
+
+function renderMystery() {
+  phase = "investigate";
+  clearScreen();
+
+  const mystery = order[current];
+  const content = card();
+
+  content.append(
+    element("h2", mystery.title),
+
+    element("div", mystery.emoji, "scene"),
+
+    element("h3", "🚨 THE CRIME"),
+
+    element("p", mystery.crime),
+
+    element("p", mystery.note, "small"),
+
+    element(
+      "p",
+      'Mom: "' + mystery.mom + '"',
+      "quote"
+    ),
+
+    element("h3", "🔎 Investigate the Scene"),
+
+    element(
+      "p",
+      "Tap an object to discover a clue.",
+      "small"
+    )
+  );
+
+  const clueCounter = element(
+    "p",
+    examined.length + " of " +
+      mystery.objects.length + " clues discovered.",
+    "small"
+  );
+
+  clueCounter.setAttribute("aria-live", "polite");
+
+  mystery.objects.forEach((object, index) => {
+    const found = examined.includes(index);
+
+    const objectButton = button(
+      object.name + (found ? " ✓" : ""),
+      () => investigate(index),
+      "secondary"
+    );
+
+    objectButton.setAttribute(
+      "aria-expanded",
+      found ? "true" : "false"
+    );
+
+    objectButton.setAttribute(
+      "aria-controls",
+      "clue-" + index
+    );
+
+    const clueBox = element(
+      "div",
+      "🔎 " + object.clue,
+      "clue"
+    );
+
+    clueBox.id = "clue-" + index;
+    clueBox.hidden = !found;
+    clueBox.setAttribute("aria-live", "polite");
+
+    function investigate() {
+      if (examined.includes(index)) {
+        return;
+      }
+
+      examined.push(index);
+
+      objectButton.textContent = object.name + " ✓";
+
+      objectButton.setAttribute(
+        "aria-expanded",
+        "true"
+      );
+
+      clueBox.hidden = false;
+
+      clueCounter.textContent =
+        examined.length + " of " +
+        mystery.objects.length + " clues discovered.";
+    }
+
+    content.append(objectButton, clueBox);
+  });
+
+  content.append(
+    clueCounter,
+
+    button(
+      "🕵️‍♀️ I'm Ready to Accuse!",
+      renderSuspects
+    )
+  );
+
+  showScreen(content);
+}
+
+function renderSuspects() {
+  phase = "suspects";
+  clearScreen();
+
+  const mystery = order[current];
+  const content = card();
+
+  content.append(
+    element("h2", "🚨 Suspect Lineup"),
+
+    element("p", mystery.title, "small"),
+
+    element(
+      "p",
+      "Five children. One disaster. Absolutely zero accountability."
+    ),
+
+    element("h3", "🔎 Your Evidence")
+  );
+
+  if (examined.length === 0) {
+    content.append(
+      element(
+        "p",
+        "You haven't examined any objects yet. Investigate the scene for evidence before making your accusation.",
+        "small"
+      )
+    );
+  } else {
+    examined.forEach(index => {
+      content.append(
+        element(
+          "div",
+          mystery.objects[index].clue,
+          "clue"
+        )
+      );
+    });
+  }
+
+  content.append(
+    element("h3", "Who committed the crime?")
+  );
+
+  suspects.forEach(suspect => {
+    const suspectButton = button(
+      "",
+      () => accuse(suspect.id),
+      "secondary suspect"
+    );
+
+    const avatar = element(
+      "span",
+      suspect.emoji,
+      "avatar"
+    );
+
+    avatar.setAttribute("aria-hidden", "true");
+
+    const details = element(
+      "span",
+      "",
+      "suspect-details"
+    );
+
+    details.append(
+      element(
+        "span",
+        suspect.name,
+        "suspect-name"
+      ),
+
+      element(
+        "span",
+        suspect.description,
+        "suspect-description"
+      )
+    );
+
+    suspectButton.append(avatar, details);
+
+    if (eliminated.includes(suspect.id)) {
+      suspectButton.disabled = true;
+
+      details.append(
+        element(
+          "span",
+          "Already cleared",
+          "small"
+        )
+      );
+    }
+
+    content.append(suspectButton);
+  });
+
+  content.append(
+    button(
+      "🔎 Investigate More Evidence",
+      renderMystery
+    )
+  );
+
+  showScreen(content);
+}
+
+function accuse(id) {
+  if (phase !== "suspects") {
+    return;
+  }
+
+  if (eliminated.includes(id)) {
+    return;
+  }
+
+  const mystery = order[current];
+
+  attempts++;
+
+  if (id === mystery.culprit) {
+    const points =
+      attempts === 1 ? 10 :
+      attempts === 2 ? 5 : 0;
+
+    score += points;
+
+    solved.push({
+      title: mystery.title,
+      culprit: suspects.find(s => s.id === id).name,
+      points: points
+    });
+
+    renderSolved(points);
+  } else {
+    eliminated.push(id);
+    renderWrong(id);
+  }
+}
+
+function renderWrong(id) {
+  phase = "wrong";
+  clearScreen();
+
+  const suspect = suspects.find(s => s.id === id);
+  const content = card();
+
+  content.append(
+    element("h2", "🚨 NOT SO FAST!"),
+
+    element("div", "🤨🔍", "scene"),
+
+    element(
+      "p",
+      suspect.name +
+        " is innocent of this particular disaster!",
+      "warning"
+    ),
+
+    element(
+      "p",
+      "Mom: 'Fantastic. I've accused the wrong child, and the mess is still here.'",
+      "quote"
+    ),
+
+    element(
+      "p",
+      attempts === 1
+        ? "Try again! A correct second accusation earns 5 points."
+        : "Keep investigating! You can still solve this mystery, but no more points are available for this case."
+    ),
+
+    button(
+      "🔎 Investigate More Evidence",
+      renderMystery
+    ),
+
+    button(
+      "🕵️‍♀️ Review Suspects",
+      renderSuspects,
+      "secondary"
+    )
+  );
+
+  showScreen(content);
+}
+
+function renderSolved(points) {
+  phase = "solved";
+  clearScreen();
+
+  const mystery = order[current];
+
+  const suspect = suspects.find(
+    s => s.id === mystery.culprit
+  );
+
+  const content = card();
+
+  content.append(
+    element("h2", "🎉 CASE CLOSED!", "center"),
+
+    element(
+      "div",
+      suspect.emoji + "🏆",
+      "scene"
+    ),
+
+    element(
+      "h3",
+      suspect.name.toUpperCase() + " IS GUILTY!",
+      "center"
+    ),
+
+    element(
+      "p",
+      "+" + points + " points!",
+      "success center"
+    ),
+
+    element("h3", "The evidence"),
+
+    element(
+      "div",
+      mystery.proof,
+      "clue"
+    ),
+
+    element(
+      "p",
+      suspect.name + ': "' + mystery.defense + '"'
+    ),
+
+    element(
+      "p",
+      'Mom: "' + mystery.reply + '"',
+      "quote"
+    ),
+
+    element(
+      "h3",
+      "Total Score: " + score + " / 50",
+      "center"
+    )
+  );
+
+  if (current < order.length - 1) {
+    content.append(
+      button("➡️ Next Mystery", () => {
+        current++;
+        beginMystery();
+      })
+    );
+  } else {
+    content.append(
+      button(
+        "🏆 See My Detective Title",
+        renderEnd
+      )
+    );
+  }
+
+  showScreen(content);
+}
+
+function renderEnd() {
+  phase = "end";
+  clearScreen();
+
+  const content = card();
+
+  let title;
+
+  if (score === 50) {
+    title = "Supreme Commander of Household Chaos";
+  } else if (score >= 40) {
+    title = "Legendary Mom Detective";
+  } else if (score >= 25) {
+    title = "Chief Investigator of Suspicious Silence";
+  } else if (score >= 10) {
+    title = "Certified Household Chaos Investigator";
+  } else {
+    title = "Official Finder of Everyone's Missing Stuff";
+  }
+
+  content.append(
+    element(
+      "h2",
+      "🏆 ALL FIVE CASES CLOSED!",
+      "center"
+    ),
+
+    element(
+      "div",
+      "👑🕵️‍♀️🏠",
+      "scene"
+    ),
+
+    element(
+      "div",
+      score + " / 50",
+      "big-score"
+    ),
+
+    element(
+      "div",
+      title,
+      "detective-title"
+    ),
+
+    element(
+      "p",
+      "Certified Detective Mom. Expert in suspicious silence. Unpaid household investigator.",
+      "center small"
+    ),
+
+    element(
+      "p",
+      "You've solved five household crimes. Unfortunately, dinner still needs making.",
+      "quote"
+    ),
+
+    element("h3", "Your Detective Report")
+  );
+
+  solved.forEach(result => {
+    const row = element("div", "", "report-row");
+
+    const details = element("div", "");
+
+    details.append(
+      element("strong", result.title),
+
+      element(
+        "div",
+        result.culprit + " caught",
+        "small"
+      )
+    );
+
+    row.append(
+      details,
+
+      element(
+        "span",
+        "+" + result.points,
+        "report-points"
+      )
+    );
+
+    content.append(row);
+  });
+
+  content.append(
+    element(
+      "p",
+      "Official reward: Five imaginary minutes of peace, one imaginary spa vacation, and permission to hide your chocolate in a locked safe."
+    ),
+
+    element(
+      "p",
+      "Unfortunately, someone is yelling MOOOOOM from the other room.",
+      "quote"
+    ),
+
+    button(
+      "🔄 Play Again — Shuffle the Mysteries!",
+      startGame,
+      "pink"
+    ),
+
+    button(
+      "🏠 Back to Welcome Screen",
+      renderWelcome,
+      "secondary"
+    )
+  );
+
+  showScreen(content);
+}
+
+/* Start the game. */
+
+renderWelcome();
+
+</script>
+</body>
+</html>
