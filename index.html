@@ -18,6 +18,7 @@
   --line: #e5d9ed;
   --green: #176c48;
   --red: #a52e43;
+  --gold: #e4aa35;
 }
 
 * {
@@ -132,6 +133,10 @@ button:focus-visible,
 summary:focus-visible {
   outline: 3px solid #d58b13;
   outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 .scorebar {
@@ -354,6 +359,68 @@ summary {
   padding: 5px 0;
 }
 
+.points-panel {
+  background: #f0e7fa;
+  border: 2px solid #cbb3e4;
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+  margin: 16px 0;
+}
+
+.available-points {
+  font-size: 2.4rem;
+  font-weight: 850;
+  color: var(--purple);
+  line-height: 1.2;
+}
+
+.points-label {
+  font-size: .85rem;
+  font-weight: 750;
+  color: var(--dark);
+}
+
+.point-meter {
+  display: flex;
+  gap: 5px;
+  margin: 12px 0;
+}
+
+.point-segment {
+  flex: 1;
+  height: 13px;
+  background: #ded1e9;
+  border-radius: 5px;
+}
+
+.point-segment.active {
+  background: var(--purple);
+}
+
+.scoring-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .85rem;
+  margin: 14px 0;
+}
+
+.scoring-table th,
+.scoring-table td {
+  border: 1px solid var(--line);
+  padding: 10px 5px;
+  text-align: center;
+}
+
+.scoring-table th {
+  background: var(--dark);
+  color: white;
+}
+
+.scoring-table tr:nth-child(even) {
+  background: #f8f2fc;
+}
+
 footer {
   text-align: center;
   color: var(--muted);
@@ -435,7 +502,15 @@ const suspects = [
     pants: "#344b76",
     description: "Red baseball cap and blue soccer shirt.",
     interest: "Soccer and outdoor games",
-    personality: "Energetic, competitive, and always rushing."
+    personality: "Energetic, competitive, and always rushing.",
+    evidence: {
+      fabric: "blue T-shirt fabric",
+      accessory: "a red baseball cap",
+      item: "a soccer-ball sticker",
+      outfit: "a red baseball cap and blue soccer shirt",
+      material: "cotton",
+      feature: "a short-sleeved top"
+    }
   },
   {
     id: "bella",
@@ -447,7 +522,15 @@ const suspects = [
     pants: "#d36e9d",
     description: "Pink dress and purple hair bow.",
     interest: "Painting and drawing",
-    personality: "Creative, imaginative, and loves decorating."
+    personality: "Creative, imaginative, and loves decorating.",
+    evidence: {
+      fabric: "pink dress fabric",
+      accessory: "a purple hair bow",
+      item: "a paintbrush",
+      outfit: "a pink dress and purple hair bow",
+      material: "cotton",
+      feature: "a short-sleeved outfit"
+    }
   },
   {
     id: "oliver",
@@ -459,7 +542,15 @@ const suspects = [
     pants: "#365e46",
     description: "Green hoodie with a yellow dinosaur patch.",
     interest: "Science and experiments",
-    personality: "Curious and always asking what would happen if..."
+    personality: "Curious and always asking what would happen if...",
+    evidence: {
+      fabric: "green sweatshirt fabric",
+      accessory: "a yellow dinosaur patch",
+      item: "a small science notebook",
+      outfit: "a green hoodie with a yellow dinosaur patch",
+      material: "thick sweatshirt material",
+      feature: "a long-sleeved top"
+    }
   },
   {
     id: "zoe",
@@ -471,7 +562,15 @@ const suspects = [
     pants: "#8569bd",
     description: "Yellow shirt and rainbow socks.",
     interest: "Roller skating and dancing",
-    personality: "Adventurous, playful, and full of ideas."
+    personality: "Adventurous, playful, and full of ideas.",
+    evidence: {
+      fabric: "yellow T-shirt fabric",
+      accessory: "a rainbow-colored sock",
+      item: "a roller-skate charm",
+      outfit: "a yellow shirt and rainbow socks",
+      material: "cotton",
+      feature: "a short-sleeved top"
+    }
   },
   {
     id: "finn",
@@ -483,13 +582,21 @@ const suspects = [
     pants: "#4c526c",
     description: "Orange sweatshirt and black glasses.",
     interest: "Video games and snacks",
-    personality: "Clever, quiet, and always looking for a snack."
+    personality: "Clever, quiet, and always looking for a snack.",
+    evidence: {
+      fabric: "orange sweatshirt fabric",
+      accessory: "a black glasses-cleaning cloth",
+      item: "a video game controller",
+      outfit: "an orange sweatshirt and black glasses",
+      material: "thick sweatshirt material",
+      feature: "a long-sleeved top"
+    }
   }
 ];
 
 /* ==========================================
-   ORIGINAL CARTOON CHARACTER ILLUSTRATIONS
-   No external images are used.
+   ORIGINAL CARTOON ILLUSTRATIONS
+   All drawings are embedded SVG.
    ========================================== */
 
 function portrait(s) {
@@ -595,6 +702,9 @@ function portrait(s) {
     `;
   }
 
+  const longSleeves =
+    s.id === "oliver" || s.id === "finn";
+
   return `
     <svg xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 120 180"
@@ -619,8 +729,11 @@ function portrait(s) {
         rx="6" fill="#51465d"/>
 
       <path d="M36 91 L18 119 M84 91 L102 119"
-        stroke="${s.skin}" stroke-width="14"
-        stroke-linecap="round"/>
+        stroke="${longSleeves ? s.shirt : s.skin}"
+        stroke-width="14" stroke-linecap="round"/>
+
+      <circle cx="17" cy="121" r="7" fill="${s.skin}"/>
+      <circle cx="103" cy="121" r="7" fill="${s.skin}"/>
 
       <rect x="29" y="79" width="62" height="61"
         rx="17" fill="${s.shirt}"/>
@@ -656,17 +769,14 @@ function portrait(s) {
 }
 
 /* ==========================================
-   MYSTERIES
+   MYSTERY TEMPLATES
 
-   Clue 1: subtle evidence
-   Clue 2: a possible connection
-   Clue 3: stronger evidence
-   Clue 4: decisive evidence
-
-   No clue directly names the culprit.
+   Culprits are NOT fixed.
+   Each new game generates new culprits
+   and matching evidence.
    ========================================== */
 
-const mysteries = [
+const mysteryTemplates = [
   {
     title: "The Great Bathroom Catastrophe",
     emoji: "🚽🧻🦆",
@@ -680,39 +790,29 @@ const mysteries = [
     mom:
       "Apparently, we have an indoor swimming pool now.",
 
-    culprit: "oliver",
-
     defense:
-      "I wanted to see how much paper the toilet could hold!",
+      "I wanted to see what would happen!",
 
     reply:
       "Congratulations. You're now the assistant plumber.",
 
-    proof:
-      "The experiment notes and the green hoodie with a yellow dinosaur patch connect the disaster to Oliver.",
+    action:
+      "stuffing toilet paper into the toilet",
 
-    objects: [
-      {
-        name: "🚽 The toilet",
-        clue:
-          "The paper was added in small bundles. It looks like someone was testing something."
-      },
-      {
-        name: "📝 Bathroom shelf",
-        clue:
-          "A damp notebook contains a chart counting how many pieces of paper fit before the water rises."
-      },
-      {
-        name: "🪥 Bathroom sink",
-        clue:
-          "A wet piece of green sweatshirt fabric is caught on the corner of the sink."
-      },
-      {
-        name: "📷 Toy camera",
-        clue:
-          "A picture taken during the experiment shows the person adding paper. They are wearing a green hoodie with a yellow dinosaur patch."
-      }
-    ]
+    location: "bathroom",
+
+    residue: "fresh toilet-paper pulp",
+
+    objectNames: [
+      "🚽 Examine the toilet",
+      "🧺 Search the laundry basket",
+      "🪥 Inspect the bathroom sink",
+      "👣 Follow the wet footprints",
+      "📷 Examine the toy camera"
+    ],
+
+    opening:
+      "The toilet paper was added in several small bundles."
   },
 
   {
@@ -728,39 +828,29 @@ const mysteries = [
     mom:
       "My emergency chocolate is NOT a family snack.",
 
-    culprit: "finn",
-
     defense:
-      "I thought it was community chocolate!",
+      "I thought nobody would notice!",
 
     reply:
-      "Then why was it hidden behind the canned beans?",
+      "You clearly underestimated my chocolate inventory system.",
 
-    proof:
-      "The game controller, orange fabric, and picture of the child wearing black glasses identify Finn.",
+    action:
+      "taking chocolate from the secret cabinet",
 
-    objects: [
-      {
-        name: "🍬 Chocolate box",
-        clue:
-          "The box was opened carefully. Whoever took the chocolate tried to leave everything looking normal."
-      },
-      {
-        name: "🛋️ Living room",
-        clue:
-          "Chocolate fingerprints are smeared across the buttons of a video game controller."
-      },
-      {
-        name: "🪑 Kitchen stool",
-        clue:
-          "A tiny orange thread is stuck to a chocolate-covered corner of the stool."
-      },
-      {
-        name: "📷 Kitchen picture",
-        clue:
-          "A picture taken while the family was baking shows someone reaching into the chocolate cabinet. They are wearing an orange sweatshirt and black glasses."
-      }
-    ]
+    location: "kitchen",
+
+    residue: "fresh melted chocolate",
+
+    objectNames: [
+      "🍬 Examine the chocolate box",
+      "🛋️ Search nearby belongings",
+      "🪑 Inspect the kitchen stool",
+      "👣 Follow the chocolate trail",
+      "📷 Examine the kitchen picture"
+    ],
+
+    opening:
+      "The chocolate box was opened carefully and returned to its hiding place."
   },
 
   {
@@ -771,44 +861,34 @@ const mysteries = [
       "Someone painted a huge purple dinosaur on Mom's freshly painted living room wall.",
 
     note:
-      "The artist added the words NOT ME underneath.",
+      "The artist wrote NOT ME underneath.",
 
     mom:
       "I painted that wall LAST WEEKEND.",
 
-    culprit: "bella",
-
     defense:
-      "I was making the house prettier!",
+      "I thought the wall needed more personality!",
 
     reply:
-      "Wonderful. Next time, make the electric bill prettier.",
+      "Next time, try paper. Revolutionary concept.",
 
-    proof:
-      "The matching paint, purple ribbon, and picture of the artist wearing a pink dress and purple bow identify Bella.",
+    action:
+      "painting the dinosaur on the wall",
 
-    objects: [
-      {
-        name: "🦕 The dinosaur",
-        clue:
-          "The dinosaur has carefully painted scales. Whoever made it spent a lot of time working on the details."
-      },
-      {
-        name: "🎨 Art table",
-        clue:
-          "An unfinished dinosaur painting uses the exact same shade of purple paint."
-      },
-      {
-        name: "🛋️ Couch cushions",
-        clue:
-          "A purple ribbon with wet paint on it is wedged between the cushions."
-      },
-      {
-        name: "📷 Art-project picture",
-        clue:
-          "A picture of the painting in progress shows the artist wearing a pink dress and a purple hair bow."
-      }
-    ]
+    location: "living room",
+
+    residue: "wet purple paint",
+
+    objectNames: [
+      "🦕 Examine the dinosaur",
+      "🎨 Search the art supplies",
+      "🛋️ Inspect the couch",
+      "👣 Follow the paint trail",
+      "📷 Examine the art-project picture"
+    ],
+
+    opening:
+      "The dinosaur has carefully painted scales and several layers of paint."
   },
 
   {
@@ -824,39 +904,29 @@ const mysteries = [
     mom:
       "Someone is going to be folding towels for a VERY long time.",
 
-    culprit: "max",
-
     defense:
       "I thought the washing machine would clean the slime!",
 
     reply:
       "Next week, we'll put your homework in the dishwasher.",
 
-    proof:
-      "The soccer sticker, blue fabric, and picture of the child in a red baseball cap identify Max.",
+    action:
+      "pouring slime into the washing machine",
 
-    objects: [
-      {
-        name: "🧺 Laundry basket",
-        clue:
-          "A trail of slime leads from the hallway into the laundry room. Someone seems to have been in a hurry."
-      },
-      {
-        name: "🫙 Slime container",
-        clue:
-          "The empty slime container has a soccer-ball sticker on its lid."
-      },
-      {
-        name: "🧼 Washing machine",
-        clue:
-          "A piece of blue T-shirt fabric is caught on the edge of the machine, covered in fresh slime."
-      },
-      {
-        name: "📷 Laundry room picture",
-        clue:
-          "A toy camera captured the moment someone poured slime into the washing machine. The person is wearing a red baseball cap and a blue soccer shirt."
-      }
-    ]
+    location: "laundry room",
+
+    residue: "fresh neon-green slime",
+
+    objectNames: [
+      "🧺 Examine the laundry basket",
+      "🫙 Search near the slime container",
+      "🧼 Inspect the washing machine",
+      "👣 Follow the slime trail",
+      "📷 Examine the toy camera"
+    ],
+
+    opening:
+      "Small drops of slime lead from the hallway into the laundry room."
   },
 
   {
@@ -872,45 +942,159 @@ const mysteries = [
     mom:
       "I just wanted somewhere to sit with my cold coffee.",
 
-    culprit: "zoe",
-
     defense:
       "I wanted to make fluffy clouds!",
 
     reply:
       "Next time, use the clouds OUTSIDE.",
 
-    proof:
-      "The roller-skate tracks, rainbow fabric, and picture of the child in a yellow shirt identify Zoe.",
+    action:
+      "cutting open the couch cushion",
 
-    objects: [
-      {
-        name: "☁️ Couch stuffing",
-        clue:
-          "Some of the stuffing has been arranged into little clouds on the floor."
-      },
-      {
-        name: "🛼 Living room rug",
-        clue:
-          "Two parallel roller-skate tracks run through the scattered stuffing."
-      },
-      {
-        name: "✂️ Craft scissors",
-        clue:
-          "A tiny piece of rainbow-colored sock fabric is caught on the scissors."
-      },
-      {
-        name: "📷 Craft-project picture",
-        clue:
-          "A picture of the cloud project shows the person cutting open the cushion. They are wearing a yellow shirt and rainbow socks."
-      }
-    ]
+    location: "living room",
+
+    residue: "fresh white cushion stuffing",
+
+    objectNames: [
+      "☁️ Examine the couch stuffing",
+      "🧸 Search nearby belongings",
+      "✂️ Inspect the craft scissors",
+      "👣 Follow the stuffing trail",
+      "📷 Examine the craft-project picture"
+    ],
+
+    opening:
+      "Some of the stuffing has been arranged into little clouds on the floor."
   }
 ];
 
 /* ==========================================
+   RANDOMIZED MYSTERY GENERATION
+   ========================================== */
+
+function randomItem(items) {
+  return items[Math.floor(Math.random() * items.length)];
+}
+
+function shuffle(items) {
+  const copy = [...items];
+
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+
+  return copy;
+}
+
+/*
+   Remember only the previous game's culprit
+   combination in temporary browser memory.
+
+   This prevents two consecutive games from
+   having exactly the same culprit combination.
+*/
+
+let previousCombination = "";
+
+function generateMysteries() {
+  let chosenCulprits;
+  let combination;
+
+  do {
+    chosenCulprits = mysteryTemplates.map(
+      () => randomItem(suspects)
+    );
+
+    combination = chosenCulprits
+      .map(s => s.id)
+      .join("-");
+  } while (combination === previousCombination);
+
+  previousCombination = combination;
+
+  return mysteryTemplates.map((template, index) => {
+    const culprit = chosenCulprits[index];
+    const evidence = culprit.evidence;
+
+    const innocent = randomItem(
+      suspects.filter(s => s.id !== culprit.id)
+    );
+
+    const misleading = innocent.evidence;
+
+    return {
+      ...template,
+
+      culprit: culprit.id,
+
+      proof:
+        "The clothing material, matching fabric, " +
+        "personal belongings, and final picture " +
+        "identify " + culprit.name + ". " +
+        "The clean object belonging to " +
+        innocent.name + " was misleading evidence.",
+
+      objects: [
+        {
+          name: template.objectNames[0],
+
+          clue:
+            template.opening +
+            " A small piece of " +
+            evidence.material +
+            " is caught in the mess. " +
+            "Several children wear this type of material."
+        },
+
+        {
+          name: template.objectNames[1],
+
+          clue:
+            "You find " + misleading.item +
+            " nearby. A witness also remembers seeing " +
+            "someone wearing " + evidence.feature +
+            " near the scene. The nearby object is clean " +
+            "and might not be connected to the disaster."
+        },
+
+        {
+          name: template.objectNames[2],
+
+          clue:
+            "A tiny piece of " +
+            evidence.fabric +
+            " is caught directly in the mess. " +
+            "It is covered in " + template.residue + "."
+        },
+
+        {
+          name: template.objectNames[3],
+
+          clue:
+            "A fresh trail leads away from the scene " +
+            "to " + evidence.accessory + ". " +
+            "It has traces of " +
+            template.residue + " on it."
+        },
+
+        {
+          name: template.objectNames[4],
+
+          clue:
+            "A picture taken at the time of the incident " +
+            "shows someone " + template.action + ". " +
+            "They are wearing " + evidence.outfit + "."
+        }
+      ]
+    };
+  });
+}
+
+/* ==========================================
    GAME STATE
-   Stored only in temporary browser memory.
+   Nothing is saved or transmitted.
    ========================================== */
 
 let order = [];
@@ -927,16 +1111,41 @@ const progress = document.getElementById("progress");
 const scoreDisplay = document.getElementById("score");
 const progressFill = document.getElementById("progressFill");
 
-function shuffle(items) {
-  const copy = [...items];
+/* ==========================================
+   SCORING
 
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
+   Clues:        1   2   3   4   5
+   First guess: 10   8   6   4   2
+   Second guess: 5   4   3   2   1
+   Later guesses: 0 points
+   ========================================== */
+
+function calculatePoints(clueCount, attemptCount) {
+  const clues = Math.max(1, Math.min(5, clueCount));
+
+  const basePoints = 12 - (clues * 2);
+
+  if (attemptCount === 1) {
+    return basePoints;
   }
 
-  return copy;
+  if (attemptCount === 2) {
+    return basePoints / 2;
+  }
+
+  return 0;
 }
+
+function availablePoints() {
+  return calculatePoints(
+    Math.max(1, examined.length),
+    attempts + 1
+  );
+}
+
+/* ==========================================
+   INTERFACE HELPERS
+   ========================================== */
 
 function element(tag, text = "", className = "") {
   const node = document.createElement(tag);
@@ -995,13 +1204,17 @@ function characterProfiles() {
 
     profile.append(
       illustration(suspect),
+
       element("h3", suspect.name),
+
       element("p", suspect.description),
+
       element(
         "p",
         suspect.emoji + " " + suspect.interest,
         "interest"
       ),
+
       element("p", suspect.personality)
     );
 
@@ -1016,15 +1229,132 @@ function suspectGuide() {
 
   details.append(
     element("summary", "👧 Meet the Suspects — Reference Guide"),
+
     element(
       "p",
       "Forgot what someone looks like? Review the children here.",
       "small"
     ),
+
     characterProfiles()
   );
 
   return details;
+}
+
+function scoringTable() {
+  const table = element("table", "", "scoring-table");
+
+  const head = document.createElement("thead");
+  const headerRow = document.createElement("tr");
+
+  [
+    "Clues",
+    "First Guess",
+    "Second Guess"
+  ].forEach(label => {
+    const th = element("th", label);
+    th.scope = "col";
+    headerRow.append(th);
+  });
+
+  head.append(headerRow);
+
+  const body = document.createElement("tbody");
+
+  for (let i = 1; i <= 5; i++) {
+    const row = document.createElement("tr");
+
+    row.append(
+      element("td", String(i)),
+      element("td", String(calculatePoints(i, 1))),
+      element("td", String(calculatePoints(i, 2)))
+    );
+
+    body.append(row);
+  }
+
+  table.append(head, body);
+
+  return table;
+}
+
+function pointsPanel() {
+  const panel = element("div", "", "points-panel");
+
+  panel.setAttribute("aria-live", "polite");
+
+  return panel;
+}
+
+function updatePointsPanel(panel) {
+  panel.replaceChildren();
+
+  const points = availablePoints();
+
+  panel.append(
+    element(
+      "div",
+      "POINTS AVAILABLE",
+      "points-label"
+    ),
+
+    element(
+      "div",
+      "⭐ " + points,
+      "available-points"
+    )
+  );
+
+  const meter = element("div", "", "point-meter");
+  meter.setAttribute("aria-hidden", "true");
+
+  for (let i = 0; i < 10; i++) {
+    meter.append(
+      element(
+        "div",
+        "",
+        "point-segment" +
+          (i < points ? " active" : "")
+      )
+    );
+  }
+
+  panel.append(meter);
+
+  if (examined.length === 0) {
+    panel.append(
+      element(
+        "p",
+        "Find your first clue to make an accusation.",
+        "small"
+      )
+    );
+  } else if (attempts >= 2) {
+    panel.append(
+      element(
+        "p",
+        "Keep investigating! You can still solve the mystery.",
+        "small"
+      )
+    );
+  } else if (examined.length === 5) {
+    panel.append(
+      element(
+        "p",
+        "All five clues discovered. Time to choose your suspect!",
+        "small"
+      )
+    );
+  } else {
+    panel.append(
+      element(
+        "p",
+        "Another clue will lower your available points.",
+        "small"
+      )
+    );
+  }
 }
 
 function updateScore() {
@@ -1040,7 +1370,7 @@ function updateScore() {
   }
 
   progressFill.style.width =
-    (solved.length / mysteries.length * 100) + "%";
+    (solved.length / mysteryTemplates.length * 100) + "%";
 }
 
 function clearScreen() {
@@ -1074,6 +1404,9 @@ function renderWelcome() {
   phase = "welcome";
   score = 0;
   solved = [];
+  examined = [];
+  attempts = 0;
+  eliminated = [];
 
   clearScreen();
 
@@ -1107,10 +1440,10 @@ function renderWelcome() {
   [
     "Read the mystery and find out what happened.",
     "Tap objects to uncover evidence, one clue at a time.",
-    "Clues start small and become more helpful.",
-    "Review the children whenever you need a reminder.",
-    "Choose the child you think caused the chaos.",
-    "Solve all five mysteries to earn your detective title."
+    "Clues start small and become more revealing.",
+    "Some evidence may be misleading. Think carefully!",
+    "Choose your suspect when you think you know the answer.",
+    "Solve all five mysteries and earn your detective title."
   ].forEach(text => {
     instructions.append(element("li", text));
   });
@@ -1118,19 +1451,34 @@ function renderWelcome() {
   content.append(
     instructions,
 
-    element("h3", "How to Score"),
-
-    element("p", "Correct first guess: 10 points."),
-
-    element("p", "Correct second guess: 5 points."),
-
-    element("p", "Later guesses: 0 points."),
-
-    element("p", "Maximum score: 50 points."),
+    element("h3", "⭐ How to Score"),
 
     element(
       "p",
-      "You can make an accusation after finding at least one clue. You do not need to uncover every clue.",
+      "The fewer clues you need, the more points you earn!"
+    ),
+
+    scoringTable(),
+
+    element(
+      "p",
+      "A correct second guess earns half the available points. Third and later guesses earn zero points."
+    ),
+
+    element(
+      "p",
+      "Maximum score: 50 points.",
+      "success"
+    ),
+
+    element(
+      "p",
+      "You must uncover at least one clue before making an accusation."
+    ),
+
+    element(
+      "p",
+      "Every game has randomly selected culprits. The same child might cause more than one disaster. Pay attention to the evidence!",
       "quote"
     ),
 
@@ -1141,11 +1489,12 @@ function renderWelcome() {
 }
 
 /* ==========================================
-   START GAME
+   START A NEW GAME
    ========================================== */
 
 function startGame() {
-  order = shuffle(mysteries);
+  order = shuffle(generateMysteries());
+
   current = 0;
   score = 0;
   solved = [];
@@ -1163,13 +1512,9 @@ function beginMystery() {
 
 /* ==========================================
    INVESTIGATION SCREEN
-
-   Evidence unlocks in sequence so players
-   cannot accidentally reveal the final clue
-   before seeing the earlier clues.
    ========================================== */
 
-function renderMystery(moveToTop = true) {
+function renderMystery() {
   phase = "investigate";
   clearScreen();
 
@@ -1199,32 +1544,25 @@ function renderMystery(moveToTop = true) {
 
     element(
       "p",
-      "Start with the first object. Each new clue will help you narrow down the suspects.",
+      "Uncover clues in order. Each new clue makes the mystery easier, but reduces your available points.",
       "small"
     )
   );
 
-  const clueCounter = element(
-    "p",
-    examined.length + " of 4 clues discovered.",
-    "small"
-  );
-
+  const clueCounter = element("p", "", "small");
   clueCounter.setAttribute("aria-live", "polite");
+
+  const panel = pointsPanel();
 
   const objectButtons = [];
   const clueBoxes = [];
 
   const accuseButton = button(
-    "🕵️ I'm Ready to Accuse!",
+    "",
     renderSuspects
   );
 
-  accuseButton.disabled = examined.length === 0;
-
   mystery.objects.forEach((object, index) => {
-    const found = examined.includes(index);
-
     const objectButton = button(
       "",
       () => revealClue(index),
@@ -1236,15 +1574,10 @@ function renderMystery(moveToTop = true) {
       "clue-" + index
     );
 
-    objectButton.setAttribute(
-      "aria-expanded",
-      found ? "true" : "false"
-    );
-
     const clueBox = element("div", "", "clue");
 
     clueBox.id = "clue-" + index;
-    clueBox.hidden = !found;
+
     clueBox.setAttribute("aria-live", "polite");
 
     clueBox.append(
@@ -1253,6 +1586,7 @@ function renderMystery(moveToTop = true) {
         "EVIDENCE " + (index + 1),
         "clue-label"
       ),
+
       element("div", object.clue)
     );
 
@@ -1282,13 +1616,25 @@ function renderMystery(moveToTop = true) {
     });
 
     clueCounter.textContent =
-      examined.length + " of 4 clues discovered.";
+      examined.length + " of " +
+      mystery.objects.length +
+      " clues discovered.";
 
     accuseButton.disabled = examined.length === 0;
+
+    accuseButton.textContent =
+      "🕵️ I'm Ready to Accuse! (" +
+      availablePoints() + " points)";
+
+    updatePointsPanel(panel);
   }
 
   function revealClue(index) {
-    if (index !== examined.length) {
+    if (
+      phase !== "investigate" ||
+      index !== examined.length ||
+      index >= mystery.objects.length
+    ) {
       return;
     }
 
@@ -1303,11 +1649,12 @@ function renderMystery(moveToTop = true) {
 
   content.append(
     clueCounter,
+    panel,
     accuseButton
   );
 
   refreshObjects();
-  showScreen(content, moveToTop);
+  showScreen(content);
 }
 
 /* ==========================================
@@ -1315,11 +1662,18 @@ function renderMystery(moveToTop = true) {
    ========================================== */
 
 function renderSuspects() {
+  if (examined.length === 0) {
+    return;
+  }
+
   phase = "suspects";
   clearScreen();
 
   const mystery = order[current];
   const content = card();
+
+  const panel = pointsPanel();
+  updatePointsPanel(panel);
 
   content.append(
     element("h2", "Who Caused the Chaos?"),
@@ -1332,6 +1686,8 @@ function renderSuspects() {
     ),
 
     characterLineup(),
+
+    panel,
 
     element("h3", "🔎 Your Evidence")
   );
@@ -1356,7 +1712,7 @@ function renderSuspects() {
     content.append(
       element(
         "p",
-        "You still have more evidence to discover if you are not sure.",
+        "You still have more evidence to discover if you are not sure. Remember, another clue costs points!",
         "small"
       )
     );
@@ -1421,8 +1777,11 @@ function renderSuspects() {
 
   content.append(
     button(
-      "🔎 Return to the Evidence",
-      () => renderMystery(),
+      examined.length < mystery.objects.length
+        ? "🔎 Return to the Evidence"
+        : "🔎 Review All Evidence",
+
+      renderMystery,
       "secondary"
     )
   );
@@ -1437,6 +1796,7 @@ function renderSuspects() {
 function accuse(id) {
   if (
     phase !== "suspects" ||
+    examined.length === 0 ||
     eliminated.includes(id)
   ) {
     return;
@@ -1447,17 +1807,25 @@ function accuse(id) {
   attempts++;
 
   if (id === mystery.culprit) {
-    const points =
-      attempts === 1 ? 10 :
-      attempts === 2 ? 5 : 0;
+    const points = calculatePoints(
+      examined.length,
+      attempts
+    );
 
     score += points;
 
     solved.push({
       title: mystery.title,
-      culprit: suspects.find(s => s.id === id).name,
+
+      culprit: suspects.find(
+        s => s.id === id
+      ).name,
+
       points: points,
-      clues: examined.length
+
+      clues: examined.length,
+
+      attempts: attempts
     });
 
     renderSolved(points);
@@ -1467,12 +1835,27 @@ function accuse(id) {
   }
 }
 
+/* ==========================================
+   INCORRECT ACCUSATION
+   ========================================== */
+
 function renderWrong(id) {
   phase = "wrong";
   clearScreen();
 
   const suspect = suspects.find(s => s.id === id);
   const content = card();
+
+  const panel = pointsPanel();
+  updatePointsPanel(panel);
+
+  const funnyResponses = [
+    "Well, that child is innocent. Unfortunately, the mess is still here.",
+    "Wrong suspect. The household investigation department is requesting more coffee.",
+    "Excellent detective work. Except for the detective work.",
+    "Nobody panic. Mom has been wrong before. Allegedly.",
+    "The suspect has been cleared. The cleaning bill has not."
+  ];
 
   content.append(
     element("h2", "🤔 Not Quite!"),
@@ -1481,26 +1864,32 @@ function renderWrong(id) {
 
     element(
       "p",
-      suspect.name + " did not cause this particular disaster.",
+      suspect.name +
+        " did not cause this particular disaster.",
       "warning"
     ),
 
     element(
       "p",
-      "Mom: 'Well, that child is innocent. Unfortunately, the mess is still here.'",
+      'Mom: "' + randomItem(funnyResponses) + '"',
       "quote"
     ),
 
     element(
       "p",
       attempts === 1
-        ? "Try again! A correct second guess earns 5 points."
+        ? "Try again! Your next correct guess earns half the available points."
         : "Keep investigating. You can still solve the mystery, even though no more points are available."
     ),
 
+    panel,
+
     button(
-      "🔎 Look for More Evidence",
-      () => renderMystery()
+      examined.length < order[current].objects.length
+        ? "🔎 Look for More Evidence"
+        : "🔎 Review the Evidence",
+
+      renderMystery
     ),
 
     button(
@@ -1533,8 +1922,25 @@ function renderSolved(points) {
 
   const drawing = illustration(suspect);
   drawing.style.width = "135px";
+  drawing.style.maxWidth = "100%";
 
   portraitBox.append(drawing);
+
+  let praise;
+
+  if (points === 10) {
+    praise =
+      "Incredible! You solved it with just one clue!";
+  } else if (points >= 6) {
+    praise =
+      "Excellent detective work! You didn't need every clue.";
+  } else if (points > 0) {
+    praise =
+      "Nice work! You followed the evidence and caught the culprit.";
+  } else {
+    praise =
+      "You solved it! Every detective learns through practice.";
+  }
 
   content.append(
     element("h2", "🎉 CASE CLOSED!", "center"),
@@ -1548,15 +1954,22 @@ function renderSolved(points) {
     ),
 
     element(
-      "p",
+      "div",
       "+" + points + " points!",
+      "big-score"
+    ),
+
+    element(
+      "p",
+      praise,
       "success center"
     ),
 
     element(
       "p",
       "You uncovered " + examined.length +
-        " of 4 clues before solving the mystery.",
+        " of 5 clues and made " + attempts +
+        (attempts === 1 ? " accusation." : " accusations."),
       "center small"
     ),
 
@@ -1585,6 +1998,10 @@ function renderSolved(points) {
   if (current < order.length - 1) {
     content.append(
       button("➡️ Next Mystery", () => {
+        if (phase !== "solved") {
+          return;
+        }
+
         current++;
         beginMystery();
       })
@@ -1617,13 +2034,24 @@ function renderEnd() {
     title = "Supreme Commander of Household Chaos";
   } else if (score >= 40) {
     title = "Legendary Mom Detective";
-  } else if (score >= 25) {
+  } else if (score >= 30) {
+    title = "Master of Household Mysteries";
+  } else if (score >= 20) {
     title = "Chief Investigator of Suspicious Silence";
   } else if (score >= 10) {
     title = "Certified Household Chaos Investigator";
   } else {
     title = "Official Finder of Everyone's Missing Stuff";
   }
+
+  const totalClues = solved.reduce(
+    (sum, result) => sum + result.clues,
+    0
+  );
+
+  const firstGuessCases = solved.filter(
+    result => result.attempts === 1
+  ).length;
 
   content.append(
     element(
@@ -1652,6 +2080,23 @@ function renderEnd() {
       "quote"
     ),
 
+    element("h3", "Your Detective Statistics"),
+
+    element(
+      "p",
+      "Mysteries solved: 5 of 5"
+    ),
+
+    element(
+      "p",
+      "Total clues used: " + totalClues + " of 25"
+    ),
+
+    element(
+      "p",
+      "Correct first guesses: " + firstGuessCases + " of 5"
+    ),
+
     element("h3", "Your Detective Report")
   );
 
@@ -1670,7 +2115,16 @@ function renderEnd() {
 
       element(
         "div",
-        result.clues + " of 4 clues discovered",
+        result.clues + " of 5 clues used",
+        "small"
+      ),
+
+      element(
+        "div",
+        result.attempts +
+          (result.attempts === 1
+            ? " accusation"
+            : " accusations"),
         "small"
       )
     );
@@ -1702,15 +2156,23 @@ function renderEnd() {
       "quote"
     ),
 
+    element(
+      "p",
+      "Ready for another investigation? The culprits and matching evidence will be randomized again."
+    ),
+
     button(
-      "🔄 Play Again — Shuffle the Mysteries!",
+      "🔄 Play Again — New Culprits!",
       startGame,
       "pink"
     ),
 
     button(
       "🏠 Return to Instructions",
-      renderWelcome,
+      () => {
+        renderWelcome();
+        window.scrollTo(0, 0);
+      },
       "secondary"
     )
   );
@@ -1718,11 +2180,12 @@ function renderEnd() {
   showScreen(content);
 }
 
-/* Launch the game. */
+/* ==========================================
+   LAUNCH THE GAME
+   ========================================== */
 
 renderWelcome();
 
 </script>
 </body>
 </html>
-
