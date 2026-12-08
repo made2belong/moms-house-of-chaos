@@ -1,4 +1,5 @@
-![Uploading cover Mom’s House of Chaos Crew.png…]()
+![Uploading cover Mom’s House of Chaos Crew.png…](<img width="1671" height="941" alt="cover Mom’s House of Chaos Crew" src="https://github.com/user-attachments/assets/05887875-4432-4a99-8307-08833ce92880" />
+)
 
 
 # Mom's House of Chaos
