@@ -12,12 +12,12 @@ You need a phone or computer and one player.
 
 ## How to play
 
-1. Meet the five fictional children and learn about their appearances, interests, and personalities.
+1. Meet the five fictional children and three pets and learn about their appearances, interests, and personalities.
 2. Read the household mystery and find out what happened.
 3. Tap objects to uncover clues that become more revealing.
 4. Accuse a suspect when you think you have enough evidence.
 5. Earn more points by solving mysteries with fewer clues.
-6. Solve all five mysteries, earn your detective title, and play again with randomized culprits.
+6. Solve all five mysteries, earn your detective title, and play again with randomized scenarios and culprits.
 
 ### Scoring
 
@@ -33,7 +33,7 @@ Third and later guesses earn zero points.
 
 The maximum score is 50 points.
 
-The culprits and matching evidence are randomized each game. The same child may be responsible for multiple mysteries.
+The updated edition features 25 household mysteries, including five outdoor incidents, with five selected per game. Eight suspects include Ollie, Aria, Myles, Lola, Colton, Lilly, Diggs and Parkie. Eligible culprits, matching evidence and Mom's sayings vary between games. The game is self-contained and designed for touch screens.
 
 ## Play test log
 
@@ -47,7 +47,7 @@ The culprits and matching evidence are randomized each game. The same child may 
 | 2 | | There was no reward for solving a mystery with fewer clues. | Designed a five-clue scoring system that decreases by two points with each additional clue. |
 | 2 | | Players could memorize the guilty children from previous games. | Designed randomized culprits with evidence that changes to match each culprit. |
 | 2 | | The game needed more replay value. | Designed a replay system that generates new culprit combinations and includes misleading evidence. |
-| 3 | | | |
+| 3 | | Repetitive evidence and Mom sayings | Expanded the mystery library, varied evidence, added pets, and expanded the bank of sayings and illustrated scenes. |
 
 ## Made with
 
