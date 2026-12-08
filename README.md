@@ -1,4 +1,5 @@
-![Mom's House of Chaos](cover.png)
+![Uploading cover Mom’s House of Chaos Crew.png…]()
+
 
 # Mom's House of Chaos
 
