@@ -1,4 +1,4 @@
-<img width="1774" height="887" alt="moms-house-of-chaos-cover" src="https://github.com/user-attachments/assets/3668bc59-37d8-4d8b-9c50-83f5933054c0" />
+![Mom's House of Chaos](cover.png)
 
 # Mom's House of Chaos
 
